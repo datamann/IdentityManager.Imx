@@ -233,6 +233,44 @@ $line: #d6dce1;
       color: $muted;
     }
 
+    // These components inject their dark-theme styles at runtime. Override only
+    // their visual colors, regardless of component stylesheet insertion order.
+    eui-masthead .eui-masthead .imx-masthead-user-button:not(:disabled),
+    eui-masthead .imx-masthead-user-button:not(:disabled) .mdc-button__label,
+    eui-masthead .imx-masthead-user-button:not(:disabled) .mdc-button__label span {
+      color: $ink !important;
+    }
+
+    .eui-top-navigation-desktop .eui-top-navigation,
+    .eui-top-navigation-mobile,
+    .eui-top-navigation-mobile .eui-top-navigation-mobile-menu {
+      background-color: $surface !important;
+      border-color: $line;
+    }
+
+    .eui-top-navigation .mat-mdc-button:not(:disabled),
+    .eui-top-navigation .eui-top-navigation-menu-icon,
+    .eui-top-navigation-mobile .mat-mdc-button:not(:disabled),
+    .eui-top-navigation-mobile .eui-icon {
+      color: $ink !important;
+    }
+
+    imx-businessowner-chartsummary .imx-valuelist a {
+      color: $link !important;
+
+      &:hover,
+      &:focus {
+        background-color: $aqua-hover !important;
+      }
+    }
+
+    imx-tile .imx-generic-tile-caption h4,
+    imx-businessowner-chartsummary .imx-generic-tile-caption h4,
+    imx-businessowner-chartsummary .imx-generic-tile-caption h3 > :last-child,
+    imx-businessowner-chartsummary .mat-mdc-card-subtitle {
+      color: $muted !important;
+    }
+
     a:not(.mat-mdc-button-base):not([aria-disabled='true']) {
       color: $link;
       text-decoration-color: currentColor;
