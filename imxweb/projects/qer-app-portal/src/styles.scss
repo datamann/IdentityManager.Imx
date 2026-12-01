@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 @use '@elemental-ui/core/src/styles/core.scss';
 @use '@elemental-ui/core/src/styles/_eui_palette.scss' as eui;
+@use './intranet-theme';
 
 .imx-dialog-panel-class > .mat-mdc-dialog-container {
   background-color: eui.$color-gray-5;
