@@ -1,0 +1,322 @@
+@use '@angular/material' as mat;
+
+// Portal-only visual layer based on the intranet reference. No layout, density,
+// font metrics or component behavior is changed. Keep high-contrast modes intact.
+$ink: #001638;
+$link: #0000ff;
+$canvas: #f5f2eb;
+$surface: #ffffff;
+$aqua: #bfe8ee;
+$aqua-hover: #e3f4f6;
+$sand: #f3dbb8;
+$muted: #526176;
+$line: #d6dce1;
+
+@media (forced-colors: none) {
+  body:not(.eui-contrast-theme) {
+    color: $ink;
+    background-color: $canvas;
+    color-scheme: light;
+
+    @include mat.card-overrides(
+      (
+        elevated-container-color: $surface,
+        outlined-container-color: $surface,
+        filled-container-color: $surface,
+        elevated-container-shape: 0px,
+        outlined-container-shape: 0px,
+        filled-container-shape: 0px,
+        outlined-outline-color: $line,
+        subtitle-text-color: $muted,
+      )
+    );
+    @include mat.menu-overrides(
+      (
+        container-color: $surface,
+        item-label-text-color: $ink,
+        item-icon-color: $ink,
+        item-hover-state-layer-color: $aqua,
+        item-focus-state-layer-color: $aqua,
+        divider-color: $line,
+      )
+    );
+    @include mat.table-overrides(
+      (
+        background-color: $surface,
+        header-headline-color: $ink,
+        row-item-label-text-color: $ink,
+        row-item-outline-color: $line,
+      )
+    );
+    @include mat.tabs-overrides(
+      (
+        active-indicator-color: $link,
+        active-label-text-color: $ink,
+        inactive-label-text-color: $muted,
+        active-hover-label-text-color: $ink,
+        active-focus-label-text-color: $ink,
+        inactive-hover-label-text-color: $ink,
+        inactive-focus-label-text-color: $ink,
+        divider-color: $line,
+      )
+    );
+    @include mat.form-field-overrides(
+      (
+        filled-container-color: $surface,
+        filled-input-text-color: $ink,
+        filled-label-text-color: $muted,
+        filled-focus-label-text-color: $ink,
+        filled-input-text-placeholder-color: $muted,
+        outlined-input-text-color: $ink,
+        outlined-label-text-color: $muted,
+        outlined-focus-label-text-color: $ink,
+        outlined-input-text-placeholder-color: $muted,
+        outlined-outline-color: $muted,
+        outlined-hover-outline-color: $ink,
+        outlined-focus-outline-color: $link,
+      )
+    );
+    @include mat.select-overrides(
+      (
+        panel-background-color: $surface,
+        enabled-trigger-text-color: $ink,
+        placeholder-text-color: $muted,
+        enabled-arrow-color: $ink,
+        focused-arrow-color: $link,
+      )
+    );
+    @include mat.paginator-overrides(
+      (
+        container-background-color: $surface,
+        container-text-color: $ink,
+        enabled-icon-color: $ink,
+      )
+    );
+    @include mat.checkbox-overrides(
+      (
+        selected-icon-color: $ink,
+        selected-checkmark-color: $surface,
+        unselected-icon-color: $muted,
+        label-text-color: $ink,
+      )
+    );
+    @include mat.button-overrides(
+      (
+        filled-disabled-container-color: $line,
+        filled-disabled-label-text-color: $muted,
+        protected-disabled-container-color: $line,
+        protected-disabled-label-text-color: $muted,
+        outlined-disabled-label-text-color: $muted,
+        outlined-disabled-outline-color: $line,
+        text-disabled-label-text-color: $muted,
+        tonal-disabled-container-color: $line,
+        tonal-disabled-label-text-color: $muted,
+      )
+    );
+
+    imx-root .page,
+    imx-root .pageContent,
+    .imx-loginPage,
+    .governance-sidesheet,
+    .eui-sidesheet,
+    .eui-sidesheet-content {
+      color: $ink;
+      background-color: $canvas;
+    }
+
+    eui-masthead header.eui-masthead,
+    eui-masthead .mat-toolbar.mat-primary,
+    eui-masthead .mat-toolbar-row {
+      color: $ink;
+      background-color: $surface;
+    }
+
+    eui-masthead .imx-masthead-app-name,
+    eui-masthead .imx-masthead-user-button,
+    eui-masthead .eui-icon {
+      color: $ink;
+    }
+
+    .eui-top-navigation,
+    .eui-top-navigation-mobile-content,
+    .eui-top-navigation-mobile-footer {
+      color: $ink;
+      background-color: $surface;
+    }
+
+    .eui-top-navigation .mat-mdc-button,
+    .eui-top-navigation-mobile .mat-mdc-button {
+      color: $ink;
+      border-radius: 999px;
+
+      &:hover,
+      &:focus-visible {
+        background-color: $aqua-hover;
+      }
+    }
+
+    .eui-top-navigation-item-active .mat-mdc-button,
+    .eui-top-navigation .mat-mdc-button.eui-top-navigation-item-active,
+    .eui-top-navigation-item-active-link .mat-mdc-button {
+      color: $ink;
+      background-color: $aqua;
+      border-color: $link;
+    }
+
+    .mat-mdc-card,
+    .mat-mdc-table,
+    .mat-mdc-dialog-surface,
+    .mat-mdc-menu-panel,
+    .mat-expansion-panel,
+    .eui-sidesheet-actions,
+    .imx-request-properties,
+    .mat-mdc-paginator {
+      color: $ink;
+      background-color: $surface;
+    }
+
+    .mat-mdc-card {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .imx-card-data-explorer-header-bg,
+    .imx-card-header,
+    .mat-mdc-header-row,
+    .mat-mdc-tab-header,
+    .eui-sidesheet-header {
+      color: $ink;
+      background-color: $aqua;
+    }
+
+    .mat-mdc-option:hover,
+    .mat-mdc-option.mat-mdc-option-active,
+    .mat-mdc-menu-item:hover {
+      background-color: $aqua-hover;
+    }
+
+    // Shared table styles use !important for hover/selection in each theme.
+    .mat-mdc-row:hover,
+    .custom-row:hover {
+      background-color: $aqua-hover !important;
+    }
+
+    .mat-mdc-row.imx-data-table-highlighted,
+    .mat-mdc-row.highlighted,
+    .mat-mdc-option.mdc-list-item--selected {
+      background-color: $aqua;
+    }
+
+    .imx-data-table-row-highlighted,
+    .imx-data-table-row-highlighted:hover {
+      background-color: $aqua !important;
+    }
+
+    .imx-data-table-row-conditional {
+      background-color: #fce4e4;
+    }
+
+    .mat-mdc-cell,
+    .mat-mdc-header-cell,
+    .mat-mdc-option,
+    .mat-mdc-option .mdc-list-item__primary-text,
+    .mat-expansion-panel-header-title,
+    .mat-expansion-panel-header-description,
+    .mat-mdc-card-title,
+    .mat-mdc-menu-item-text,
+    .eui-sidesheet-title {
+      color: $ink;
+    }
+
+    .imx-subtext,
+    .mat-mdc-card-subtitle {
+      color: $muted;
+    }
+
+    // These components inject their dark-theme styles at runtime. Override only
+    // their visual colors, regardless of component stylesheet insertion order.
+    eui-masthead .eui-masthead .imx-masthead-user-button:not(:disabled),
+    eui-masthead .imx-masthead-user-button:not(:disabled) .mdc-button__label,
+    eui-masthead .imx-masthead-user-button:not(:disabled) .mdc-button__label span {
+      color: $ink !important;
+    }
+
+    .eui-top-navigation-desktop .eui-top-navigation,
+    .eui-top-navigation-mobile,
+    .eui-top-navigation-mobile .eui-top-navigation-mobile-menu {
+      background-color: $surface !important;
+      border-color: $line;
+    }
+
+    .eui-top-navigation .mat-mdc-button:not(:disabled),
+    .eui-top-navigation .eui-top-navigation-menu-icon,
+    .eui-top-navigation-mobile .mat-mdc-button:not(:disabled),
+    .eui-top-navigation-mobile .eui-icon {
+      color: $ink !important;
+    }
+
+    imx-businessowner-chartsummary .imx-valuelist a {
+      color: $link !important;
+
+      &:hover,
+      &:focus {
+        background-color: $aqua-hover !important;
+      }
+    }
+
+    imx-tile .imx-generic-tile-caption h4,
+    imx-businessowner-chartsummary .imx-generic-tile-caption h4,
+    imx-businessowner-chartsummary .imx-generic-tile-caption h3 > :last-child,
+    imx-businessowner-chartsummary .mat-mdc-card-subtitle {
+      color: $muted !important;
+    }
+
+    a:not(.mat-mdc-button-base):not([aria-disabled='true']) {
+      color: $link;
+      text-decoration-color: currentColor;
+    }
+
+    // Keep destructive/warning colors supplied by the base theme.
+    .mat-mdc-button:not(.mat-warn),
+    .mat-mdc-outlined-button:not(.mat-warn),
+    .mat-mdc-icon-button:not(.mat-warn) {
+      color: $ink;
+    }
+
+    .mat-mdc-button-base:disabled,
+    .mat-mdc-button-base[aria-disabled='true'] {
+      color: $muted;
+    }
+
+    .mat-mdc-button-base:not(.mat-warn):not(:disabled):not([aria-disabled='true']) {
+      @include mat.button-overrides(
+        (
+          filled-container-color: $ink,
+          filled-label-text-color: $surface,
+          protected-container-color: $ink,
+          protected-label-text-color: $surface,
+          outlined-label-text-color: $ink,
+          outlined-outline-color: $link,
+          text-label-text-color: $ink,
+          tonal-container-color: $aqua,
+          tonal-label-text-color: $ink,
+          filled-container-shape: 999px,
+          protected-container-shape: 999px,
+          outlined-container-shape: 999px,
+          tonal-container-shape: 999px,
+        )
+      );
+    }
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid $link;
+      outline-offset: 3px;
+    }
+
+    .imx-info-banner,
+    .imx-data-table-selection-info {
+      color: $ink;
+      background-color: $sand;
+    }
+  }
+}
