@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:26.13.1-bookworm-slim AS build
+FROM quay.lab.sbsivertsen.no/quayadmin/node:26.13.1-bookworm-slim AS build
 
 WORKDIR /app
 ENV NX_DAEMON=false \
