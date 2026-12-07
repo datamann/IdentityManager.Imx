@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:26.13.1-bookworm-slim AS build
+FROM quay.lab.sbsivertsen.no/quayadmin/node:26.13.1-bookworm-slim AS build
 
 WORKDIR /app
 ENV NX_DAEMON=false \
@@ -26,7 +26,7 @@ COPY build/ ./build/
 COPY scripts/ ./scripts/
 RUN npx --no-install nx build qer-app-portal --configuration=production --parallel=2
 
-FROM nginx:1.30.6-alpine AS runtime
+FROM quay.lab.sbsivertsen.no/quayadmin/nginx:1.30.6-alpine AS runtime
 
 ENV NGINX_ENVSUBST_FILTER=^API_SERVER_ \
     API_SERVER_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
