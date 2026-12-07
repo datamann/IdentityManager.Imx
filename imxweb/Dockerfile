@@ -26,7 +26,7 @@ COPY build/ ./build/
 COPY scripts/ ./scripts/
 RUN npx --no-install nx build qer-app-portal --configuration=production --parallel=2
 
-FROM nginx:1.30.6-alpine AS runtime
+FROM quay.lab.sbsivertsen.no/quayadmin/nginx:1.30.6-alpine AS runtime
 
 ENV NGINX_ENVSUBST_FILTER=^API_SERVER_ \
     API_SERVER_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
